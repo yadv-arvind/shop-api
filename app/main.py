@@ -36,6 +36,11 @@ def create_item(item: ItemIn) -> Item:
     return created
 
 
+@app.get("/items/count")
+def count_items() -> int:
+    return len(_items)
+
+
 @app.get("/items/{item_id}")
 def get_item(item_id: int) -> Item:
     if item_id not in _items:
