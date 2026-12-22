@@ -22,6 +22,11 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+@app.get("/items/count")
+def count_items() -> dict[str, int]:
+    return {"count": len(_items)}
+
+
 @app.get("/items")
 def list_items() -> list[Item]:
     return list(_items.values())
