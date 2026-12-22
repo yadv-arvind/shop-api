@@ -53,3 +53,11 @@ def test_delete_missing_item():
     response = client.delete("/items/99")
     assert response.status_code == 404
     assert response.json() == {"detail": "Item not found"}
+
+
+def test_count_items():
+    client.post("/items", json={"name": "mug", "price": 9.5})
+    client.post("/items", json={"name": "hat", "price": 15})
+    response = client.get("/items/count")
+    assert response.status_code == 200
+    assert response.json() == {"count": 2}
