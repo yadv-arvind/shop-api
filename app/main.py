@@ -1,3 +1,5 @@
+import json
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
@@ -20,6 +22,11 @@ _next_id = 1
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/items/total")
+def get_total_price() -> dict[str, float]:
+    return {"total": sum(item.price for item in _items.values())}
 
 
 @app.get("/items")
