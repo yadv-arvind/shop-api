@@ -36,6 +36,12 @@ def create_item(item: ItemIn) -> Item:
     return created
 
 
+@app.get("/items/total-price")
+def get_total_price() -> dict[str, float]:
+    total_price = sum(item.price for item in _items.values())
+    return {"total_price": total_price}
+
+
 @app.get("/items/{item_id}")
 def get_item(item_id: int) -> Item:
     if item_id not in _items:
